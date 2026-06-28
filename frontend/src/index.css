@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&display=swap');
+
+:root {
+  --ink: #0f0e17;
+  --ink-muted: #2d2b3f;
+  --ink-faint: #6b6985;
+  --surface: #ffffff;
+  --surface-2: #f7f6ff;
+  --surface-3: #eeedf8;
+  --border: #e2e1f0;
+  --violet: #6c5ce7;
+  --violet-dark: #5a4bd4;
+  --violet-light: #a29bfe;
+  --violet-pale: #f0eeff;
+  --amber: #fdcb6e;
+  --amber-dark: #e17055;
+  --emerald: #00b894;
+  --ruby: #d63031;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(108,92,231,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow: 0 4px 20px rgba(108,92,231,.12), 0 1px 4px rgba(0,0,0,.08);
+  --shadow-lg: 0 10px 40px rgba(108,92,231,.18), 0 2px 10px rgba(0,0,0,.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+input, textarea, select {
+  font-family: inherit;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px var(--violet-pale);
+}
+
+img { max-width: 100%; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-2); }
+::-webkit-scrollbar-thumb { background: var(--violet-light); border-radius: 3px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--violet);
+  color: white;
+  box-shadow: 0 2px 8px rgba(108,92,231,.35);
+}
+.btn-primary:hover { background: var(--violet-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(108,92,231,.4); }
+
+.btn-secondary {
+  background: var(--violet-pale);
+  color: var(--violet);
+}
+.btn-secondary:hover { background: var(--violet-light); color: white; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--violet); color: var(--violet); }
+
+.btn-danger { background: #fff0f0; color: var(--ruby); }
+.btn-danger:hover { background: var(--ruby); color: white; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-violet { background: var(--violet-pale); color: var(--violet); }
+.badge-amber { background: #fff8e6; color: #b7791f; }
+.badge-emerald { background: #e6fff8; color: #00856c; }
+.badge-ruby { background: #fff0f0; color: var(--ruby); }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.star { color: #f4c542; }
+.star-empty { color: var(--border); }
+
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .page-container { padding: 0 16px; }
+}
